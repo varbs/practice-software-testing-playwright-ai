@@ -21,13 +21,18 @@ This repository contains end-to-end tests built with **Playwright** and **Page O
 ├── pages/                    # Page Object classes
 │   ├── BasePage.js          # Base class with common methods
 │   ├── LoginPage.js         # Login page interactions
+│   ├── RegisterPage.js      # Registration page interactions
 │   └── AccountPage.js       # Account page verification
 ├── fixtures/
 │   └── fixture.js           # Test fixtures (page objects, test data)
 ├── tests/
-│   └── login.spec.js        # Login test specifications
+│   ├── login.spec.js        # Login test specifications
+│   └── register.spec.js     # Registration test specifications
 ├── test-data/
-│   └── loginData.js         # Data-driven test scenarios
+│   ├── loginData.js         # Data-driven login test scenarios
+│   ├── registerData.js      # Data-driven registration test scenarios
+│   ├── requiredErrors.js    # Empty submit error messages
+│   └── userData.js          # Valid user data for registration
 ├── utils/
 │   └── api.js               # API helper functions
 ├── playwright.config.js     # Playwright configuration
@@ -48,6 +53,18 @@ This repository contains end-to-end tests built with **Playwright** and **Page O
 | **Keyboard & Accessibility** | TC-LOGIN-19 to TC-LOGIN-25 | Enter key submission, label association, aria-live, invalid-field marking, tab order |
 
 **Total: 25 test cases** (14 data-driven scenarios + 11 standalone tests)
+
+### Registration Page (`/auth/register`)
+
+| Area | Test Cases | Description |
+|------|------------|-------------|
+| **Normal User Flow** | TC-REG-1 to TC-REG-2 | Valid registration redirect, Sign in link navigation |
+| **Field Labels & Accessibility** | TC-REG-3, TC-REG-5, TC-REG-17 | Label association, aria-invalid marking, role=alert |
+| **Wrong/Missing Input** | TC-REG-4, TC-REG-6 to TC-REG-14, TC-REG-19 | Empty submit, invalid formats, duplicate email, leaked password, SQL injection, edge cases |
+| **Keyboard & Accessibility** | TC-REG-15 to TC-REG-16 | Enter key submission, tab order |
+| **Integration** | TC-REG-20 | Successful registration followed by login |
+
+**Total: 19 test cases** (10 data-driven scenarios + 9 standalone tests)
 
 ## 🚀 Getting Started
 

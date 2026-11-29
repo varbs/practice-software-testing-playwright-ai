@@ -1,25 +1,4 @@
 const invalidRegisterScenarios = [
-  // Empty and required field errors
-  {
-    id: 'TC-REG-4',
-    description: 'empty submit - all required fields',
-    data: {
-      firstName: '',
-      lastName: '',
-      dob: '',
-      country: '',
-      postalCode: '',
-      houseNumber: '',
-      street: '',
-      city: '',
-      state: '',
-      phone: '',
-      email: '',
-      password: ''
-    },
-    // We'll verify all errors in a dedicated test, not via this loop
-  },
-
   // Wrong or Missing Input
   {
     id: 'TC-REG-6',
@@ -117,7 +96,7 @@ const invalidRegisterScenarios = [
       city: 'New York',
       state: 'NY',
       phone: '5551234',
-      email: 'customer2@practicesoftwaretesting.com',
+      email: process.env.LOGIN_TEST_EMAIL,
       password: 'ValidPass123!'
     },
     errorOn: 'form',
@@ -203,7 +182,7 @@ const invalidRegisterScenarios = [
       password: 'a'.repeat(130)
     },
     errorOn: 'password',
-    expectedError: 'Password can not include invalid characters.' // VERIFY ON SITE - may differ
+    expectedError: 'Password can not include invalid characters.'
   },
   {
     id: 'TC-REG-19',

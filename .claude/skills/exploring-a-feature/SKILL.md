@@ -12,21 +12,24 @@ Do not write test code in this skill. The output is a list for a person to revie
 2. Open the page on the live site (test id attribute is `data-test`) and record what it actually does. Do not assume behaviour from convention or from other sites:
    - controls and their test ids
    - the data it shows and the states it can be in (empty, loading, error)
-   - exact message texts and where each appears (under a field or for the whole form)
+   - exact message texts and where each appears (under a field or for the whole form). The same field can use different words in different places (for example the label says "Postal code" but the error says "Postcode"), so record each one.
    - keyboard: the real tab order, and where focus goes after submit and after an error
-   - accessibility: labels, `aria-invalid`, `aria-live`, controls with no accessible name
+   - accessibility: each field's accessible name (what a screen reader announces, normally its label text), whether every label is connected to its field, `aria-invalid`, `aria-live`, `role="alert"`, and controls with no accessible name
 3. Find the next free TC number for the area (search existing titles), so no id is reused.
 4. Write the test cases as a table: id, title in the form `TC-<AREA>-<n> - Verify <behaviour>`, steps, expected result, priority, account, CI.
 5. Group them: normal user, wrong or missing input, empty and edge cases, errors, keyboard and accessibility.
 6. For each case, fill in the account column:
    - wrong-password and other failing-login cases use a made-up email, never a real account (repeated failures lock it)
-   - cases that need a successful login are marked `@needs-real-browser` in the CI column (Cloudflare blocks real logins on GitHub runners, so CI skips them)
+   - cases that create a new account need a fresh unique email per test (note "unique per test" in the account column)
+   - a "duplicate account" case uses the existing account from `.env`, not a typed email
+   - cases that need a successful login or registration are marked `@needs-real-browser` in the CI column (Cloudflare blocks them on GitHub runners, so CI skips them)
 7. Mark every expected value or message that you could not confirm on the site as `VERIFY ON SITE`. Never invent error text, URLs, test ids or accounts.
 8. Stop and ask the person to review the list.
 
 ## Rules
-- Expected results describe what a user experiences, including what assistive technology announces (for example `aria-invalid="true"`), not how the page is built.
+- Expected results describe what a user experiences, including what assistive technology announces (for example the accessible name "Postal code" or `aria-invalid="true"`), not how the page is built.
 - If the site does not do something a convention expects (for example focus does not move to the first invalid field), write down what it really does and flag it to the person. Do not write a case that expects the missing behaviour unless the person asks for it as a known-failing check.
-- One behaviour per test case.
+- One behaviour per test case, and each TC id appears once in the list.
+- A case that needs different steps from the others (for example an empty submit that checks every field) is its own case, not a row in a data-driven group.
 - Add a case for the empty state and for the boundary values, if the feature has them.
 - A case named after a behaviour must test that behaviour (a "rate limiting" case needs repeated attempts, not one).

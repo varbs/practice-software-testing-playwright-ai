@@ -11,6 +11,7 @@ class RegisterPage extends BasePage {
    */
   constructor(page) {
     super(page);
+
     this.firstNameInput = page.getByTestId('first-name');
     this.lastNameInput = page.getByTestId('last-name');
     this.dobInput = page.getByTestId('dob');
@@ -25,19 +26,6 @@ class RegisterPage extends BasePage {
     this.passwordInput = page.getByTestId('password');
     this.registerButton = page.getByTestId('register-submit');
     this.signInLink = page.getByTestId('nav-sign-in');
-
-    this.firstNameLabel = page.locator('label[for="first_name"]');
-    this.lastNameLabel = page.locator('label[for="last_name"]');
-    this.dobLabel = page.locator('label[for="dob"]');
-    this.countryLabel = page.locator('label[for="country"]');
-    this.postalCodeLabel = page.locator('label[for="postal_code"]');
-    this.houseNumberLabel = page.locator('label[for="house_number"]');
-    this.streetLabel = page.locator('label[for="street"]');
-    this.cityLabel = page.locator('label[for="city"]');
-    this.stateLabel = page.locator('label[for="state"]');
-    this.phoneLabel = page.locator('label[for="phone"]');
-    this.emailLabel = page.locator('label[for="email"]');
-    this.passwordLabel = page.locator('label[for="password"]');
 
     this.errors = {
       firstName: page.getByTestId('first-name-error'),
@@ -108,52 +96,13 @@ class RegisterPage extends BasePage {
     await this.passwordInput.press('Enter');
   }
 
-  async verifyFirstNameLabelExists() {
-    await expect(this.firstNameLabel).toBeVisible();
-  }
-
-  async verifyLastNameLabelExists() {
-    await expect(this.lastNameLabel).toBeVisible();
-  }
-
-  async verifyDobLabelExists() {
-    await expect(this.dobLabel).toBeVisible();
-  }
-
-  async verifyCountryLabelExists() {
-    await expect(this.countryLabel).toBeVisible();
-  }
-
-  async verifyPostalCodeLabelExists() {
-    await expect(this.postalCodeLabel).toBeVisible();
-  }
-
-  async verifyHouseNumberLabelExists() {
-    await expect(this.houseNumberLabel).toBeVisible();
-  }
-
-  async verifyStreetLabelExists() {
-    await expect(this.streetLabel).toBeVisible();
-  }
-
-  async verifyCityLabelExists() {
-    await expect(this.cityLabel).toBeVisible();
-  }
-
-  async verifyStateLabelExists() {
-    await expect(this.stateLabel).toBeVisible();
-  }
-
-  async verifyPhoneLabelExists() {
-    await expect(this.phoneLabel).toBeVisible();
-  }
-
-  async verifyEmailLabelExists() {
-    await expect(this.emailLabel).toBeVisible();
-  }
-
-  async verifyPasswordLabelExists() {
-    await expect(this.passwordLabel).toBeVisible();
+  /**
+ * @param {Array<[import('@playwright/test').Locator, RegExp]>} fieldsAndLabels
+ */
+  async verifyFieldsHaveLabels(fieldsAndLabels) {
+    for (const [field, label] of fieldsAndLabels) {
+      await expect(field).toHaveAccessibleName(label);
+    }
   }
 
   async verifyAllFieldsMarkedInvalid() {

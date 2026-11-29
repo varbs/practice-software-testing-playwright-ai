@@ -1,19 +1,23 @@
-const uniqueEmail = 'test' + Date.now() + '@example.com';
-const uniquePassword = 'XyZ' + Date.now() + '!';
+// @ts-check
+const { randomUUID } = require('crypto');
 
-const userData = {
-    firstName: 'John',
-    lastName: 'Doe',
-    dob: '1990-01-01',
-    country: 'US',
-    postalCode: '10001',
-    houseNumber: '42',
-    street: 'Main Street',
-    city: 'New York',
-    state: 'NY',
-    phone: '5551234',
-    email: uniqueEmail,
-    password: uniquePassword
+function makeUser() {
+    const id = randomUUID().slice(0, 8);
+
+    return {
+        firstName: 'John',
+        lastName: 'Doe',
+        dob: '1990-01-01',
+        country: 'US',
+        postalCode: '10001',
+        houseNumber: '42',
+        street: 'Main Street',
+        city: 'New York',
+        state: 'NY',
+        phone: '5551234',
+        email: `test.${id}@example.com`,
+        password: `XyZ${id}!`
+    }
 };
 
-module.exports = { userData };
+module.exports = { makeUser };
